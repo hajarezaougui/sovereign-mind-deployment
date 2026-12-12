@@ -1,0 +1,11 @@
+import type { Severity } from '@/domain/models/types';
+export declare const severityRgb: Record<Severity, string>;
+export declare const severityHex: Record<Severity, string>;
+export declare const severityLabel: Record<Severity, string>;
+export declare const severityWeight: Record<Severity, number>;
+export declare const severityRingTw: Record<Severity, string>;
+export declare const severityTextTw: Record<Severity, string>;
+export declare const severityBgTw: Record<Severity, string>;
+export declare const severityBorderTw: Record<Severity, string>;
+export type ChipTone = 'neutral' | 'intel' | 'positive' | 'strategic' | 'critical' | 'watch';
+export declare const severityToChipTone: Record<Severity, ChipTone>;

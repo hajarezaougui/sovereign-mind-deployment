@@ -1,0 +1,62 @@
+{
+  "name": "sovereign-mind",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b --noEmit",
+    "test:ai": "node --env-file=.env.local --import tsx scripts/test-ai.ts",
+    "dev:api": "node --env-file=.env.local --import tsx scripts/dev-api.ts",
+    "dev:full": "concurrently -k -n api,web \"npm:dev:api\" \"npm:dev\"",
+    "list:models": "node --env-file=.env.local --import tsx scripts/list-models.ts",
+    "preview:full": "concurrently -k -n api,web \"npm:dev:api\" \"npm:preview\""
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.11.17",
+    "immer": "^10.1.1",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.7",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "reactflow": "^11.11.4",
+    "recharts": "^2.13.3",
+    "tailwind-merge": "^2.5.4",
+    "unpdf": "^3.0.0",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^10.1.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "tsx": "^4.23.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "description": "Sovereign Mind — strategic intelligence cockpit for sovereign and enterprise holdings (simulation demo)",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "license": "MIT",
+  "keywords": [
+    "react",
+    "typescript",
+    "vite",
+    "risk-management",
+    "scenario-simulation",
+    "gemini",
+    "groq",
+    "data-visualization"
+  ]
+}

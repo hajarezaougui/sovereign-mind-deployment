@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   DESIGN TOKENS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+:root {
+  /* Surfaces */
+  --bg-canvas:   248 248 245;
+  --bg-surface:  255 255 255;
+  --bg-surface-2: 244 243 239;
+
+  /* Text */
+  --text-primary:   20 22 28;
+  --text-secondary: 74 79 92;
+  --text-tertiary:  138 143 156;
+  --text-disabled:  194 197 204;
+  --graphite-soft:  42 45 54;
+
+  /* Accents */
+  --accent-intel:    46 107 230;
+  --accent-positive: 31 138 107;
+  --accent-strategic: 217 122 44;
+  --accent-critical:  192 57 43;
+
+  /* Severity */
+  --sev-info:     46 107 230;
+  --sev-watch:    201 154 46;
+  --sev-elevated: 217 122 44;
+  --sev-critical: 192 57 43;
+
+  /* Borders */
+  --border-hairline: 228 228 222;
+
+  /* Command Center ambient */
+  --ambient-intel-glow: rgba(46, 107, 230, 0.06);
+  --ambient-strategic-glow: rgba(217, 122, 44, 0.04);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   BASE
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+html, body, #root { height: 100%; }
+
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: 'ss01', 'cv11';
+  color: rgb(var(--text-primary));
+  background: rgb(var(--bg-canvas));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SCROLLBARS — ultra-discreet
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+::-webkit-scrollbar            { width: 6px; height: 6px; }
+::-webkit-scrollbar-track      { background: transparent; }
+::-webkit-scrollbar-thumb      { background: rgba(20,22,28,0.1); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover{ background: rgba(20,22,28,0.18); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REACT FLOW OVERRIDES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.react-flow__attribution { display: none !important; }
+.react-flow__edge-path {
+  stroke: rgb(20 22 28 / 0.22);
+  stroke-width: 1.25;
+  transition: stroke 600ms cubic-bezier(0.22,1,0.36,1), stroke-width 240ms ease;
+}
+.react-flow__edge.impacted .react-flow__edge-path { stroke-width: 2; }
+.react-flow__handle { opacity: 0; pointer-events: none; }
+.react-flow__controls {
+  box-shadow: 0 1px 2px rgba(20,22,28,0.06), 0 8px 24px -12px rgba(20,22,28,0.1);
+  border: 1px solid rgb(var(--border-hairline));
+  border-radius: 12px;
+  overflow: hidden;
+  background: rgb(var(--bg-surface));
+}
+.react-flow__controls-button {
+  background: rgb(var(--bg-surface));
+  border-bottom: 1px solid rgb(var(--border-hairline));
+  color: rgb(var(--text-secondary));
+}
+.react-flow__controls-button:hover { background: rgb(var(--bg-surface-2)); }
+.react-flow__background            { background-color: rgb(var(--bg-canvas)); }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   MARQUEE MASK
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image:         linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GLASS SURFACES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.glass {
+  background: rgba(255,255,255,0.72);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.62);
+  box-shadow: 0 12px 40px -16px rgba(20,22,28,0.18);
+}
+
+/* Premium glass — stronger depth, inner highlight */
+.glass-premium {
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(28px) saturate(160%) brightness(1.02);
+  -webkit-backdrop-filter: blur(28px) saturate(160%) brightness(1.02);
+  border: 1px solid rgba(255,255,255,0.75);
+  box-shadow:
+    0 0 0 0.5px rgba(20,22,28,0.06),
+    0 1px 0 rgba(255,255,255,0.9) inset,
+    0 12px 40px -16px rgba(20,22,28,0.22),
+    0 2px 8px -2px rgba(20,22,28,0.06);
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   SHIMMER SKELETON — requires explicit class (not just animate-shimmer)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--bg-surface-2)) 25%,
+    rgba(255,255,255,0.8) 50%,
+    rgb(var(--bg-surface-2)) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.2s linear infinite;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   GRAPH CANVAS AMBIENT BACKGROUND
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+.graph-canvas-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  /* Subtle dual-corner gradient depth */
+  background:
+    radial-gradient(ellipse at 15% 85%, var(--ambient-intel-glow) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, var(--ambient-strategic-glow) 0%, transparent 55%);
+}
+
+/* Scan-beam overlay — shown when scenario is active */
+.graph-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(46,107,230,0.25) 30%,
+    rgba(46,107,230,0.08) 70%,
+    transparent
+  );
+  animation: scan-line 14s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   KEYFRAMES
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* Existing */
+@keyframes pulse-soft {
+  0%,100% { box-shadow: 0 0 0 0 rgba(46,107,230,0); }
+  50%      { box-shadow: 0 0 0 6px rgba(46,107,230,0.16); }
+}
+@keyframes pulse-sev {
+  0%,100% { box-shadow: 0 0 0 0 currentColor; }
+  50%      { box-shadow: 0 0 0 8px currentColor; opacity: .6; }
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes fade-in-up {
+  0%   { opacity:0; transform: translateY(6px); }
+  100% { opacity:1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+/* New cinematic keyframes */
+@keyframes glow-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(46,107,230,0), 0 0 0 0 rgba(46,107,230,0); }
+  50%      { box-shadow: 0 0 12px 2px rgba(46,107,230,0.14), 0 0 24px 4px rgba(46,107,230,0.06); }
+}
+
+@keyframes scan-line {
+  0%   { transform: translateY(-4px);   opacity: 0; }
+  2%   {                                opacity: 1; }
+  98%  {                                opacity: 1; }
+  100% { transform: translateY(2000px); opacity: 0; }
+}
+
+@keyframes breathe {
+  0%,100% { transform: scale(1);    opacity: 1;   }
+  50%      { transform: scale(1.05); opacity: 0.75; }
+}
+
+@keyframes float-up {
+  0%   { transform: translateY(0)   scale(1);   opacity: 0.6; }
+  100% { transform: translateY(-16px) scale(0.8); opacity: 0; }
+}
+
+@keyframes risk-pulse {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.5; }
+}
+
+@keyframes intel-ping {
+  0%    { transform: scale(1);   opacity: 1; }
+  75%   { transform: scale(2.2); opacity: 0; }
+  100%  { transform: scale(2.2); opacity: 0; }
+}
+
+/* Animation utility classes */
+.animate-glow-pulse { animation: glow-pulse 2.8s ease-in-out infinite; }
+.animate-breathe    { animation: breathe   3.2s ease-in-out infinite; }
+.animate-risk-pulse { animation: risk-pulse 1.8s ease-in-out infinite; }
+.animate-intel-ping { animation: intel-ping 1.4s cubic-bezier(0,0,0.2,1) infinite; }
+.animate-float-up   { animation: float-up  2.4s ease-out infinite; }
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   COMMAND CENTER SPECIFICS
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* Vitals bar separator */
+.vitals-sep {
+  width: 1px;
+  height: 14px;
+  background: rgb(var(--border-hairline));
+  flex-shrink: 0;
+}
+
+/* Risk bar track */
+.risk-track {
+  height: 3px;
+  border-radius: 999px;
+  background: rgb(var(--bg-surface-2));
+  overflow: hidden;
+}
+
+/* Sidebar group health ring */
+.health-ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid rgb(var(--border-hairline));
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   REDUCED MOTION
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
